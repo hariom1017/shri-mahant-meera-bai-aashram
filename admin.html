@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aashram Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section class="booking-section">
+        <div class="section-heading">
+            <p class="welcome">ADMIN PANEL</p>
+            <h2>Aashram Dashboard</h2>
+            <p>Login to manage room bookings.</p>
+        </div>
+
+        <form id="loginForm">
+            <input
+                type="email"
+                id="adminEmail"
+                placeholder="Admin Email"
+                required
+            >
+
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="Admin Password"
+                required
+            >
+
+            <button type="submit">Login</button>
+            <p id="loginMessage"></p>
+        </form>
+
+        <div id="dashboard" style="display:none;">
+    
+<div class="booking-stats">
+
+    <div class="stat-card total-stat">
+      <div class="stat-icon" style="display:flex !important; visibility:visible !important; opacity:1 !important; width:52px; height:52px; margin:0 auto 15px; align-items:center; justify-content:center; background:#f0e7dc; color:#89613b; border-radius:15px; font-size:27px;">
+    ▦
+</div>
+        <h3 id="totalCount">0</h3>
+        <p>Total Bookings</p>
+        <span class="stat-label">All Requests</span>
+    </div>
+
+    <div class="stat-card pending-stat">
+        <div class="stat-icon">◷</div>
+        <h3 id="pendingCount">0</h3>
+        <p>Pending</p>
+        <span class="stat-label">Awaiting Approval</span>
+    </div>
+
+    <div class="stat-card confirmed-stat">
+        <div class="stat-icon">✓</div>
+        <h3 id="confirmedCount">0</h3>
+        <p>Confirmed</p>
+        <span class="stat-label">Approved Bookings</span>
+    </div>
+
+    <div class="stat-card rejected-stat">
+        <div class="stat-icon">×</div>
+        <h3 id="rejectedCount">0</h3>
+        <p>Rejected</p>
+        <span class="stat-label">Declined Requests</span>
+    </div>
+
+</div>
+
+            <h2>Booking Requests</h2>
+
+
+<div class="booking-filters">
+
+    <input
+        type="text"
+        id="searchBooking"
+        placeholder="Search guest name or mobile..."
+    >
+
+    <select id="statusFilter">
+        <option value="All">All Bookings</option>
+        <option value="Pending">Pending</option>
+        <option value="Confirmed">Confirmed</option>
+        <option value="Rejected">Rejected</option>
+    </select>
+
+</div>
+
+
+            <button type="button" id="refreshBtn">
+                Refresh Bookings
+            </button>
+
+            <button type="button" id="logoutBtn">
+                Logout
+            </button>
+
+            <p id="bookingMessage"></p>
+            <div id="bookingList"></div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="admin.js"></script>
+
+</body>
+</html>
